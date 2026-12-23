@@ -2,7 +2,7 @@
  * #%L
  * Quarkus Kafka Streams Processor
  * %%
- * Copyright (C) 2024 Amadeus s.a.s.
+ * Copyright (C) 2026 Amadeus s.a.s.
  * %%
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,19 +17,14 @@
  * limitations under the License.
  * #L%
  */
-package io.quarkiverse.kafkastreamsprocessor.testframework;
+package io.quarkiverse.kafkastreamsprocessor.impl;
 
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
+import io.quarkiverse.kafkastreamsprocessor.spi.properties.KStreamsProcessorConfig;
+import io.smallrye.config.ConfigMapping;
 
 /**
- * @deprecated Please use KafkaCompanionResource from
- *             <a href="https://quarkus.io/guides/kafka#testing-using-a-kafka-broker">quarkus-test-kafka-companion</a>
+ * Maps the configuration in the tests of this module, which run without the extension and its config root.
  */
-@Retention(RetentionPolicy.RUNTIME)
-@Target({ ElementType.FIELD })
-@Deprecated(since = "7.0", forRemoval = true)
-public @interface KafkaBootstrapServers {
+@ConfigMapping(prefix = "kafkastreamsprocessor")
+public interface TestKStreamsProcessorConfig extends KStreamsProcessorConfig {
 }
