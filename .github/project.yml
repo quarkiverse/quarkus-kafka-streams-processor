@@ -1,3 +1,5 @@
 release:
-  current-version: "6.1.0"
-  next-version: "6.2.0-SNAPSHOT"
+  current-version: "7.0.0"
+  next-version: "7.0.0-SNAPSHOT"
+  additional-notes: |
+    Requires Quarkus >= 4 LTS and Java >= 21
